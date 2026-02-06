@@ -10,6 +10,8 @@ import VisionAI from "@/pages/VisionAI";
 import Result from "@/pages/Result";
 import NotFound from "@/pages/not-found";
 
+import { ThemeProvider } from "@/components/theme-provider";
+
 function Router() {
   return (
     <Switch>
@@ -24,14 +26,16 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Layout>
-          <Router />
-        </Layout>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider defaultTheme="light" storageKey="medscope-theme">
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Layout>
+            <Router />
+          </Layout>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }
 
