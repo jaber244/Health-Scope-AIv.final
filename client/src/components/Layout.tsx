@@ -129,8 +129,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 MedScope AI is an informational tool and does not provide medical diagnoses. It does not replace professional medical advice, diagnosis, or treatment. In case of a medical emergency, call emergency services immediately.
               </div>
             </div>
-            <div className="mt-6 text-center text-xs text-muted-foreground">
-              © {new Date().getFullYear()} MedScope AI. All rights reserved.
+            <div className="mt-6 flex flex-col items-center gap-2 text-xs text-muted-foreground">
+              <p>© {new Date().getFullYear()} MedScope AI. All rights reserved.</p>
+              <p className="font-medium tracking-wide uppercase opacity-70">Made by Champions Crew</p>
             </div>
           </div>
         </div>
