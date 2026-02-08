@@ -16,8 +16,8 @@ export function ImageUpload({ onImageSelected, disabled }: ImageUploadProps) {
     const file = acceptedFiles[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) { // 5MB limit
-      setError("File is too large. Max size is 5MB.");
+    if (file.size > 20 * 1024 * 1024) { // 20MB limit
+      setError("File is too large. Max size is 20MB.");
       return;
     }
 
@@ -76,7 +76,7 @@ export function ImageUpload({ onImageSelected, disabled }: ImageUploadProps) {
                 {isDragActive ? "Drop the image here" : "Click or drag image to upload"}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
-                Supports JPG, PNG, WEBP (Max 5MB)
+                Supports JPG, PNG, WEBP (Max 20MB)
               </p>
             </div>
             {error && (
