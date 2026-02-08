@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
+import { HealthProfile } from "./HealthProfile";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,6 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
             <div className="flex items-center gap-2">
+              <HealthProfile />
               <ThemeToggle />
               <Link href="/symptoms">
                 <Button size="sm" className="font-semibold shadow-lg shadow-primary/20">
@@ -51,6 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-2 md:hidden">
+            <HealthProfile />
             <ThemeToggle />
             <button 
               className="p-2 text-muted-foreground hover:text-foreground"
