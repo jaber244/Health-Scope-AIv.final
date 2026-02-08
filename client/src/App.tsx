@@ -8,6 +8,8 @@ import Home from "@/pages/Home";
 import SymptomChecker from "@/pages/SymptomChecker";
 import VisionAI from "@/pages/VisionAI";
 import Result from "@/pages/Result";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import NotFound from "@/pages/not-found";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -19,6 +21,8 @@ function Router() {
       <Route path="/symptoms" component={SymptomChecker} />
       <Route path="/vision" component={VisionAI} />
       <Route path="/result/:id" component={Result} />
+      <Route path="/privacy" component={PrivacyPolicy} />
+      <Route path="/terms" component={TermsOfService} />
       <Route component={NotFound} />
     </Switch>
   );
