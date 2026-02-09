@@ -19,7 +19,7 @@ export const api = {
     method: 'POST' as const,
     path: '/api/follow-up',
     input: z.object({
-      symptoms: z.string().min(3, "Please describe your symptoms"),
+      symptoms: z.string().min(2, "Please describe your symptoms"),
       age: z.string().optional(),
     }),
     responses: {
@@ -38,7 +38,7 @@ export const api = {
     method: 'POST' as const,
     path: '/api/analyze',
     input: z.object({
-      symptoms: z.string().min(3, "Please describe your symptoms"),
+      symptoms: z.string().min(2, "Please describe your symptoms"),
       age: z.string().regex(/^\d{1,3}$/, "Please enter a valid age").optional().or(z.literal("")),
       followUpAnswers: z.array(z.object({
         question: z.string(),

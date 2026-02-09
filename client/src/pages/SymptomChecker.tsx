@@ -15,7 +15,7 @@ import { api } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
-  symptoms: z.string().min(10, "Please provide more details about your symptoms (at least 10 characters)."),
+  symptoms: z.string().min(2, "Please describe your symptoms."),
   age: z.string().optional(),
 });
 
