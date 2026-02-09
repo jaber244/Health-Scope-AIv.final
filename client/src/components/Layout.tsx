@@ -12,9 +12,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
 
   const navLinks = [
-    { href: "/", label: "Home", icon: Activity },
-    { href: "/symptoms", label: "Symptom Checker", icon: Stethoscope },
-    { href: "/vision", label: "Vision AI", icon: Eye },
+    { href: "/", label: "Home", icon: Activity, glow: "", hoverClass: "hover:text-primary" },
+    { href: "/symptoms", label: "Symptom Checker", icon: Stethoscope, glow: "text-blue-500 drop-shadow-[0_0_6px_rgba(59,130,246,0.7)]", hoverClass: "hover:text-blue-500" },
+    { href: "/vision", label: "Vision AI", icon: Eye, glow: "text-purple-500 drop-shadow-[0_0_6px_rgba(168,85,247,0.7)]", hoverClass: "hover:text-purple-500" },
   ];
 
   return (
@@ -33,14 +33,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center space-x-6">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <span className={`text-sm font-medium transition-colors hover:text-primary cursor-pointer flex items-center gap-2 ${location === link.href ? "text-primary" : "text-muted-foreground"}`}>
-                  <link.icon className="w-4 h-4" />
-                  {link.label}
-                </span>
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = location === link.href;
+              const activeClass = link.glow && isActive ? link.glow : isActive ? "text-primary" : "text-muted-foreground";
+              const hoverClass = link.glow ? link.hoverClass : "hover:text-primary";
+              return (
+                <Link key={link.href} href={link.href}>
+                  <span className={`text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${activeClass} ${hoverClass}`}>
+                    <link.icon className={`w-4 h-4 ${link.glow && isActive ? link.glow : ""}`} />
+                    {link.label}
+                  </span>
+                </Link>
+              );
+            })}
             <div className="flex items-center gap-2">
               <HealthProfile />
               <ThemeToggle />
@@ -70,16 +75,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
               className="md:hidden border-b border-border bg-background"
             >
               <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-                {navLinks.map((link) => (
-                  <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
-                    <span className={`block text-base font-medium p-2 rounded-md hover:bg-muted ${location === link.href ? "text-primary bg-primary/5" : "text-foreground"}`}>
-                      <div className="flex items-center gap-3">
-                        <link.icon className="w-5 h-5" />
-                        {link.label}
-                      </div>
-                    </span>
-                  </Link>
-                ))}
+                {navLinks.map((link) => {
+                  const isActive = location === link.href;
+                  const mobileActive = link.glow && isActive ? `${link.glow} bg-primary/5` : isActive ? "text-primary bg-primary/5" : "text-foreground";
+                  return (
+                    <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
+                      <span className={`block text-base font-medium p-2 rounded-md hover:bg-muted ${mobileActive}`}>
+                        <div className="flex items-center gap-3">
+                          <link.icon className={`w-5 h-5 ${link.glow && isActive ? link.glow : ""}`} />
+                          {link.label}
+                        </div>
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
             </motion.div>
           )}
