@@ -1,11 +1,42 @@
-import { Heart } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Heart, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import teamLogo from "@/assets/team-logo.jpg";
 import schoolLogo from "@/assets/school-logo.jpg";
 import { SiFacebook, SiInstagram } from "react-icons/si";
+import { motion, AnimatePresence } from "framer-motion";
+
+function useEasterEgg() {
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("hp_data");
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (
+        d.gender === "male" &&
+        d.weight === "70" &&
+        d.height === "179.5" &&
+        d.goal === "bulk"
+      ) {
+        setActive(true);
+      }
+    } catch {}
+  }, []);
+  return active;
+}
 
 export default function Support() {
+  const easterEgg = useEasterEgg();
+  const [eggOpen, setEggOpen] = useState(false);
+
   return (
     <div className="container mx-auto px-4 py-16 max-w-5xl text-center">
       <div className="flex items-center justify-center gap-3 mb-4">
@@ -63,9 +94,65 @@ export default function Support() {
         </Card>
       </div>
 
-      <p className="text-muted-foreground italic text-sm mt-12">
-        "Innovation distinguishes between a leader and a follower."
-      </p>
+      <div className="relative inline-block">
+        <p className="text-muted-foreground italic text-sm mt-12">
+          "Innovation distinguishes between a leader and a follower."
+        </p>
+
+        <AnimatePresence>
+          {easterEgg && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 2, duration: 0.6, type: "spring" }}
+              className="absolute -bottom-10 left-1/2 -translate-x-1/2"
+            >
+              <button
+                onClick={() => setEggOpen(true)}
+                className="relative w-5 h-5 rounded-full cursor-pointer border-0 bg-transparent p-0 group"
+                aria-label="."
+              >
+                <span className="absolute inset-0 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 dark:from-amber-500 dark:via-yellow-300 dark:to-amber-600 animate-pulse opacity-60 group-hover:opacity-100 transition-opacity" />
+                <Sparkles className="relative w-3 h-3 mx-auto mt-1 text-amber-700 dark:text-amber-900 opacity-50 group-hover:opacity-100 transition-opacity" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <Dialog open={eggOpen} onOpenChange={setEggOpen}>
+        <DialogContent className="sm:max-w-sm text-center">
+          <DialogHeader>
+            <DialogTitle className="text-center text-xl font-bold font-display flex items-center justify-center gap-2">
+              <Sparkles className="w-5 h-5 text-amber-500" />
+              Secret Found
+              <Sparkles className="w-5 h-5 text-amber-500" />
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-6 space-y-4">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", delay: 0.2 }}
+              className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-300 via-yellow-200 to-amber-500 flex items-center justify-center shadow-lg"
+            >
+              <Sparkles className="w-10 h-10 text-amber-800" />
+            </motion.div>
+            <p className="text-lg font-semibold text-foreground">
+              Congratulations, you found an easter egg!
+            </p>
+            <div className="bg-muted/50 rounded-lg p-4 border border-border/50">
+              <p className="text-xs text-muted-foreground uppercase tracking-widest mb-1">Created & Owned by</p>
+              <p className="text-lg font-bold font-display bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 bg-clip-text text-transparent">
+                JABER MAHMOUD YASEEN
+              </p>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              You are one of the few who discovered this secret.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

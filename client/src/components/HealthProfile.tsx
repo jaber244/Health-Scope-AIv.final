@@ -53,6 +53,7 @@ export function HealthProfile() {
 
   function onSubmit(data: ProfileValues) {
     setProfile(data);
+    localStorage.setItem("hp_data", JSON.stringify(data));
     setOpen(false);
   }
 
