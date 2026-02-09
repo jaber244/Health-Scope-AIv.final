@@ -136,12 +136,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           
           <div className="pt-8 border-t border-border/50">
-            <div className="flex flex-col items-center gap-3 py-6 mb-6">
+            <div className="flex flex-col items-center gap-4 py-6 mb-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Sponsored by</p>
-              <div className="w-20 h-20 rounded-xl overflow-hidden bg-white p-2 shadow-sm border border-border">
-                <img src={sponsorLogo} alt="Ministry of Health" className="w-full h-full object-contain" />
+              <div className="flex items-center justify-center gap-10 flex-wrap">
+                <div className="flex flex-col items-center gap-2">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-white p-2 shadow-sm border border-border">
+                    <img src={sponsorLogo} alt="Ministry of Health" className="w-full h-full object-contain" />
+                  </div>
+                  <p className="text-sm font-semibold text-foreground">Ministry of Health</p>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-white p-2 shadow-sm border border-border flex items-center justify-center">
+                    <span className="text-2xl font-bold text-primary leading-none">MBZ</span>
+                  </div>
+                  <p className="text-sm font-semibold text-foreground text-center" dir="rtl">مستشفى الشيخ محمد بن زايد</p>
+                </div>
               </div>
-              <p className="text-sm font-semibold text-foreground">Ministry of Health</p>
             </div>
             <div className="flex items-start gap-3 p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-yellow-700 dark:text-yellow-400">
               <ShieldAlert className="w-5 h-5 mt-0.5 shrink-0" />
