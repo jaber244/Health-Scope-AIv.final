@@ -45,8 +45,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <HealthProfile />
               <ThemeToggle />
               <Link href="/symptoms">
-                <Button size="sm" className="font-semibold shadow-lg shadow-primary/20">
-                  Get Started
+                <Button size="sm" className="font-semibold shadow-lg shadow-primary/20 gap-2">
+                  <Stethoscope className="w-4 h-4" />
+                  Check Symptoms
                 </Button>
               </Link>
             </div>
