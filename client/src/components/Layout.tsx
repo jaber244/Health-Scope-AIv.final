@@ -166,7 +166,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
             <div className="mt-6 flex flex-col items-center gap-2 text-xs text-muted-foreground">
               <p>© {new Date().getFullYear()} MedScope AI. All rights reserved.</p>
-              <p className="font-medium tracking-wide uppercase opacity-70">Made by Champions Crew</p>
+              <p className="font-semibold tracking-wide uppercase text-primary drop-shadow-[0_0_8px_rgba(59,130,246,0.6)]">Made by Champions Crew</p>
             </div>
           </div>
         </div>
