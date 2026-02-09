@@ -72,6 +72,26 @@ export const api = {
       500: errorSchemas.internal,
     },
   },
+  askFollowUp: {
+    method: 'POST' as const,
+    path: '/api/ask-followup',
+    input: z.object({
+      inquiryId: z.number(),
+      question: z.string().min(2, "Please enter a question"),
+      conversationHistory: z.array(z.object({
+        role: z.enum(["user", "assistant"]),
+        content: z.string(),
+      })).optional(),
+    }),
+    responses: {
+      200: z.object({
+        answer: z.string(),
+      }),
+      400: errorSchemas.validation,
+      404: errorSchemas.notFound,
+      500: errorSchemas.internal,
+    },
+  },
   inquiries: {
     get: {
       method: 'GET' as const,

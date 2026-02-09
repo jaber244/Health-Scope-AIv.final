@@ -180,6 +180,53 @@ export async function registerRoutes(
     }
   });
 
+  app.post(api.askFollowUp.path, async (req, res) => {
+    try {
+      const { inquiryId, question, conversationHistory } = api.askFollowUp.input.parse(req.body);
+
+      const inquiry = await storage.getInquiry(inquiryId);
+      if (!inquiry) {
+        return res.status(404).json({ message: "Inquiry not found" });
+      }
+
+      const messages: { role: "system" | "user" | "assistant"; content: string }[] = [
+        {
+          role: "system",
+          content: `You are MedScope AI, a helpful medical assistant. The user previously received the following analysis for their symptoms:
+
+Symptoms: "${inquiry.symptoms}"
+Analysis: ${inquiry.response}
+
+Answer the user's follow-up questions about this analysis. Be concise, helpful, and medically informative. Always remind them that you are an AI and not a substitute for professional medical advice. Use markdown formatting for readability.`,
+        },
+      ];
+
+      if (conversationHistory && conversationHistory.length > 0) {
+        for (const msg of conversationHistory) {
+          messages.push({ role: msg.role, content: msg.content });
+        }
+      }
+
+      messages.push({ role: "user", content: question });
+
+      const completion = await openai.chat.completions.create({
+        model: "gpt-5.2",
+        messages,
+      });
+
+      const answer = completion.choices[0].message.content || "I'm sorry, I couldn't generate a response.";
+      res.json({ answer });
+
+    } catch (err) {
+      console.error(err);
+      if (err instanceof z.ZodError) {
+        res.status(400).json({ message: err.errors[0].message });
+      } else {
+        res.status(500).json({ message: "Failed to answer follow-up question." });
+      }
+    }
+  });
+
   app.get(api.inquiries.get.path, async (req, res) => {
     const inquiry = await storage.getInquiry(Number(req.params.id));
     if (!inquiry) return res.status(404).json({ message: "Not found" });
