@@ -71,7 +71,7 @@ export function ImageUpload({ onImageSelected, disabled }: ImageUploadProps) {
                 {isDragActive ? "Drop the image here" : "Click or drag image to upload"}
               </p>
               <p className="text-sm text-muted-foreground mt-1">
-                Supports JPG, PNG, WEBP (Max 20MB)
+                Supports JPG, PNG, WEBP
               </p>
             </div>
             {error && (
