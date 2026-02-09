@@ -22,7 +22,7 @@ function useEasterEgg() {
       const d = JSON.parse(raw);
       if (
         d.gender === "male" &&
-        d.weight === "70" &&
+        d.weight === "60" &&
         d.height === "179.5" &&
         d.goal === "bulk"
       ) {
