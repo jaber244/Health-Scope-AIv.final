@@ -16,11 +16,6 @@ export function ImageUpload({ onImageSelected, disabled }: ImageUploadProps) {
     const file = acceptedFiles[0];
     if (!file) return;
 
-    if (file.size > 20 * 1024 * 1024) { // 20MB limit
-      setError("File is too large. Max size is 20MB.");
-      return;
-    }
-
     const reader = new FileReader();
     reader.onload = () => {
       const result = reader.result as string;
