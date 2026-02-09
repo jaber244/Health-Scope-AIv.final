@@ -15,11 +15,35 @@ export const errorSchemas = {
 };
 
 export const api = {
+  followUp: {
+    method: 'POST' as const,
+    path: '/api/follow-up',
+    input: z.object({
+      symptoms: z.string().min(3, "Please describe your symptoms"),
+      age: z.string().optional(),
+    }),
+    responses: {
+      200: z.object({
+        questions: z.array(z.object({
+          id: z.string(),
+          question: z.string(),
+          options: z.array(z.string()),
+        })),
+      }),
+      400: errorSchemas.validation,
+      500: errorSchemas.internal,
+    },
+  },
   analyze: {
     method: 'POST' as const,
     path: '/api/analyze',
     input: z.object({
       symptoms: z.string().min(3, "Please describe your symptoms"),
+      age: z.string().regex(/^\d{1,3}$/, "Please enter a valid age").optional().or(z.literal("")),
+      followUpAnswers: z.array(z.object({
+        question: z.string(),
+        answers: z.array(z.string()),
+      })).optional(),
     }),
     responses: {
       200: z.object({

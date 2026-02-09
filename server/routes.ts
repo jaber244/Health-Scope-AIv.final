@@ -17,13 +17,63 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  app.post(api.followUp.path, async (req, res) => {
+    try {
+      const { symptoms, age } = api.followUp.input.parse(req.body);
+
+      const prompt = `
+        You are MedScope AI, a medical assistant. A patient describes these symptoms: "${symptoms}".
+        ${age ? `Patient age: ${age} years old.` : ""}
+        
+        Generate 3-4 relevant follow-up questions to better understand their condition.
+        Each question should have 3-5 selectable options the patient can choose from (they can pick multiple).
+        
+        Return JSON format:
+        {
+          "questions": [
+            {
+              "id": "q1",
+              "question": "How long have you been experiencing these symptoms?",
+              "options": ["Less than 24 hours", "1-3 days", "4-7 days", "More than a week", "More than a month"]
+            }
+          ]
+        }
+      `;
+
+      const completion = await openai.chat.completions.create({
+        model: "gpt-5.2",
+        messages: [{ role: "user", content: prompt }],
+        response_format: { type: "json_object" },
+      });
+
+      const result = JSON.parse(completion.choices[0].message.content || "{}");
+      res.json({ questions: result.questions || [] });
+
+    } catch (err) {
+      console.error(err);
+      if (err instanceof z.ZodError) {
+        res.status(400).json({ message: err.errors[0].message });
+      } else {
+        res.status(500).json({ message: "Failed to generate follow-up questions." });
+      }
+    }
+  });
+
   app.post(api.analyze.path, async (req, res) => {
     try {
-      const { symptoms } = api.analyze.input.parse(req.body);
+      const { symptoms, age, followUpAnswers } = api.analyze.input.parse(req.body);
+
+      let followUpContext = "";
+      if (followUpAnswers && followUpAnswers.length > 0) {
+        followUpContext = "\n\nFollow-up information provided by the patient:\n" +
+          followUpAnswers.map(a => `- ${a.question}: ${a.answers.join(", ")}`).join("\n");
+      }
 
       const prompt = `
         You are MedScope AI, a helpful medical assistant. 
+        ${age ? `Patient age: ${age} years old.` : ""}
         Analyze the following symptoms: "${symptoms}".
+        ${followUpContext}
         
         Provide a structured response with:
         1. Analysis: Potential causes and explanation.
