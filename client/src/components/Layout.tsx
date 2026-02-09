@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { HealthProfile } from "./HealthProfile";
+import sponsorLogo from "@/assets/sponsor-logo.jpg";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -135,6 +136,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
           
           <div className="pt-8 border-t border-border/50">
+            <div className="flex flex-col items-center gap-3 py-6 mb-6">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Sponsored by</p>
+              <div className="w-20 h-20 rounded-xl overflow-hidden bg-white p-2 shadow-sm border border-border">
+                <img src={sponsorLogo} alt="Ministry of Health" className="w-full h-full object-contain" />
+              </div>
+              <p className="text-sm font-semibold text-foreground">Ministry of Health</p>
+            </div>
             <div className="flex items-start gap-3 p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-yellow-700 dark:text-yellow-400">
               <ShieldAlert className="w-5 h-5 mt-0.5 shrink-0" />
               <div className="text-sm">
