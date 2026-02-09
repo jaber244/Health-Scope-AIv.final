@@ -9,7 +9,14 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Stethoscope, Loader2, AlertCircle, ArrowRight, ArrowLeft, User, ClipboardList, CheckCircle2 } from "lucide-react";
+import { Stethoscope, Loader2, AlertCircle, ArrowRight, ArrowLeft, User, ClipboardList, CheckCircle2, History } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { motion, AnimatePresence } from "framer-motion";
 import { api } from "@shared/routes";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +24,8 @@ import { useToast } from "@/hooks/use-toast";
 const formSchema = z.object({
   symptoms: z.string().min(2, "Please describe your symptoms."),
   age: z.string().optional(),
+  hadBefore: z.string().optional(),
+  howManyTimes: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -40,7 +49,7 @@ export default function SymptomChecker() {
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: { symptoms: "", age: "" }
+    defaultValues: { symptoms: "", age: "", hadBefore: "", howManyTimes: "" }
   });
 
   const toggleAnswer = (questionId: string, option: string) => {
@@ -60,7 +69,12 @@ export default function SymptomChecker() {
       const res = await fetch(api.followUp.path, {
         method: api.followUp.method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ symptoms: data.symptoms, age: data.age }),
+        body: JSON.stringify({
+          symptoms: data.symptoms,
+          age: data.age,
+          hadBefore: data.hadBefore,
+          howManyTimes: data.howManyTimes,
+        }),
         credentials: "include",
       });
       if (!res.ok) throw new Error("Failed to get questions");
@@ -90,6 +104,8 @@ export default function SymptomChecker() {
     analyze({
       symptoms: symptomsData.symptoms,
       age: symptomsData.age,
+      hadBefore: symptomsData.hadBefore,
+      howManyTimes: symptomsData.howManyTimes,
       followUpAnswers,
     });
   };
@@ -161,6 +177,50 @@ export default function SymptomChecker() {
                         className="max-w-[140px]"
                         data-testid="input-age"
                       />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium flex items-center gap-2">
+                        <History className="w-4 h-4 text-muted-foreground" />
+                        Have you had this before?
+                        <Badge variant="outline" className="text-[10px] font-normal">Optional</Badge>
+                      </label>
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <Select
+                          value={form.watch("hadBefore") || ""}
+                          onValueChange={(val) => {
+                            form.setValue("hadBefore", val);
+                            if (val === "no") form.setValue("howManyTimes", "");
+                          }}
+                        >
+                          <SelectTrigger className="w-[140px]" data-testid="select-had-before">
+                            <SelectValue placeholder="Select" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="yes">Yes</SelectItem>
+                            <SelectItem value="no">No</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        {form.watch("hadBefore") === "yes" && (
+                          <div className="flex items-center gap-2">
+                            <span className="text-sm text-muted-foreground">How many times?</span>
+                            <Select
+                              value={form.watch("howManyTimes") || ""}
+                              onValueChange={(val) => form.setValue("howManyTimes", val)}
+                            >
+                              <SelectTrigger className="w-[140px]" data-testid="select-how-many">
+                                <SelectValue placeholder="Select" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="once">Once</SelectItem>
+                                <SelectItem value="2-3">2-3 times</SelectItem>
+                                <SelectItem value="4-5">4-5 times</SelectItem>
+                                <SelectItem value="many">Many times</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     <div className="space-y-2">

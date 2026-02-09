@@ -21,6 +21,8 @@ export const api = {
     input: z.object({
       symptoms: z.string().min(2, "Please describe your symptoms"),
       age: z.string().optional(),
+      hadBefore: z.string().optional(),
+      howManyTimes: z.string().optional(),
     }),
     responses: {
       200: z.object({
@@ -40,6 +42,8 @@ export const api = {
     input: z.object({
       symptoms: z.string().min(2, "Please describe your symptoms"),
       age: z.string().regex(/^\d{1,3}$/, "Please enter a valid age").optional().or(z.literal("")),
+      hadBefore: z.string().optional(),
+      howManyTimes: z.string().optional(),
       followUpAnswers: z.array(z.object({
         question: z.string(),
         answers: z.array(z.string()),

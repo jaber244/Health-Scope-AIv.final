@@ -19,11 +19,16 @@ export async function registerRoutes(
   
   app.post(api.followUp.path, async (req, res) => {
     try {
-      const { symptoms, age } = api.followUp.input.parse(req.body);
+      const { symptoms, age, hadBefore, howManyTimes } = api.followUp.input.parse(req.body);
+
+      const recurrenceInfo = hadBefore === "yes" 
+        ? `The patient has experienced this before${howManyTimes ? ` (${howManyTimes} times)` : ""}.`
+        : hadBefore === "no" ? "This is the first time the patient is experiencing this." : "";
 
       const prompt = `
         You are MedScope AI, a medical assistant. A patient describes these symptoms: "${symptoms}".
         ${age ? `Patient age: ${age} years old.` : ""}
+        ${recurrenceInfo}
         
         Generate 3-4 relevant follow-up questions to better understand their condition.
         Each question should have 3-5 selectable options the patient can choose from (they can pick multiple).
@@ -61,7 +66,11 @@ export async function registerRoutes(
 
   app.post(api.analyze.path, async (req, res) => {
     try {
-      const { symptoms, age, followUpAnswers } = api.analyze.input.parse(req.body);
+      const { symptoms, age, hadBefore, howManyTimes, followUpAnswers } = api.analyze.input.parse(req.body);
+
+      const recurrenceInfo = hadBefore === "yes" 
+        ? `The patient has experienced this before${howManyTimes ? ` (${howManyTimes} times)` : ""}.`
+        : hadBefore === "no" ? "This is the first time the patient is experiencing this." : "";
 
       let followUpContext = "";
       if (followUpAnswers && followUpAnswers.length > 0) {
@@ -72,6 +81,7 @@ export async function registerRoutes(
       const prompt = `
         You are MedScope AI, a helpful medical assistant. 
         ${age ? `Patient age: ${age} years old.` : ""}
+        ${recurrenceInfo}
         Analyze the following symptoms: "${symptoms}".
         ${followUpContext}
         
