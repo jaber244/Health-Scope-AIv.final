@@ -5,8 +5,7 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { HealthProfile } from "./HealthProfile";
-import teamLogo from "@/assets/team-logo.jpg";
-import schoolLogo from "@/assets/school-logo.jpg";
+import sponsorLogo from "@/assets/sponsor-logo.jpg";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -106,17 +105,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <Activity className="w-5 h-5 text-primary" />
                 <span className="font-bold font-display">MedScope AI</span>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 Empowering individuals with advanced AI technology for early symptom detection and health awareness.
               </p>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-lg overflow-hidden border border-border bg-white p-1">
-                  <img src={teamLogo} alt="Team Logo" className="w-full h-full object-contain" />
-                </div>
-                <div className="w-12 h-12 rounded-lg overflow-hidden border border-border bg-white p-1">
-                  <img src={schoolLogo} alt="School Logo" className="w-full h-full object-contain" />
-                </div>
-              </div>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Features</h4>
@@ -133,8 +124,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </ul>
             </div>
             <div className="flex flex-col items-start">
-              <h4 className="font-semibold mb-4">Support</h4>
-              <p className="text-sm text-muted-foreground mb-4">Help us improve our AI services and keep them accessible for everyone.</p>
+              <h4 className="font-semibold mb-4">Sponsor</h4>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-lg overflow-hidden border border-border bg-white p-1">
+                  <img src={sponsorLogo} alt="Sponsor Logo" className="w-full h-full object-contain" />
+                </div>
+                <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Sponsor</span>
+              </div>
               <Button size="sm" className="gap-2 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20" variant="outline">
                 <Heart className="w-4 h-4 fill-current" />
                 Support Us
