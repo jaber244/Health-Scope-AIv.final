@@ -59,9 +59,8 @@ export function HealthProfile() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button variant="outline" size="icon" data-testid="button-health-profile">
           <User className="w-4 h-4" />
-          {profile ? "Update Profile" : "Health Profile"}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
