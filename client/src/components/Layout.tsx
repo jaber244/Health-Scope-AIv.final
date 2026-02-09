@@ -35,12 +35,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <nav className="hidden md:flex items-center space-x-6">
             {navLinks.map((link) => {
               const isActive = location === link.href;
-              const colorClass = link.glow ? link.glow : isActive ? "text-primary" : "text-muted-foreground";
-              const hoverClass = link.glow ? "" : "hover:text-primary";
+              const activeClass = link.glow && isActive ? link.glow : isActive ? "text-primary" : "text-muted-foreground";
+              const hoverClass = link.glow ? link.hoverClass : "hover:text-primary";
               return (
                 <Link key={link.href} href={link.href}>
-                  <span className={`text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${colorClass} ${hoverClass}`}>
-                    <link.icon className={`w-4 h-4 ${link.glow || ""}`} />
+                  <span className={`text-sm font-medium transition-all cursor-pointer flex items-center gap-2 ${activeClass} ${hoverClass}`}>
+                    <link.icon className={`w-4 h-4 ${link.glow && isActive ? link.glow : ""}`} />
                     {link.label}
                   </span>
                 </Link>
@@ -77,12 +77,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
                 {navLinks.map((link) => {
                   const isActive = location === link.href;
-                  const mobileColor = link.glow ? link.glow : isActive ? "text-primary bg-primary/5" : "text-foreground";
+                  const mobileActive = link.glow && isActive ? `${link.glow} bg-primary/5` : isActive ? "text-primary bg-primary/5" : "text-foreground";
                   return (
                     <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
-                      <span className={`block text-base font-medium p-2 rounded-md hover:bg-muted ${mobileColor} ${isActive ? "bg-primary/5" : ""}`}>
+                      <span className={`block text-base font-medium p-2 rounded-md hover:bg-muted ${mobileActive}`}>
                         <div className="flex items-center gap-3">
-                          <link.icon className={`w-5 h-5 ${link.glow || ""}`} />
+                          <link.icon className={`w-5 h-5 ${link.glow && isActive ? link.glow : ""}`} />
                           {link.label}
                         </div>
                       </span>
