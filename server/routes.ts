@@ -128,11 +128,24 @@ export async function registerRoutes(
 
   app.post(api.analyzeVision.path, async (req, res) => {
     try {
-      const { image, symptoms } = api.analyzeVision.input.parse(req.body);
+      const { image, symptoms, age, hadBefore, howManyTimes, followUpAnswers } = api.analyzeVision.input.parse(req.body);
+
+      const recurrenceInfo = hadBefore === "yes" 
+        ? `The patient has experienced this before${howManyTimes ? ` (${howManyTimes} times)` : ""}.`
+        : hadBefore === "no" ? "This is the first time the patient is experiencing this." : "";
+
+      let followUpContext = "";
+      if (followUpAnswers && followUpAnswers.length > 0) {
+        followUpContext = "\n\nFollow-up information provided by the patient:\n" +
+          followUpAnswers.map(a => `- ${a.question}: ${a.answers.join(", ")}`).join("\n");
+      }
 
       const prompt = `
         You are MedScope AI. Analyze this medical image.
+        ${age ? `Patient age: ${age} years old.` : ""}
+        ${recurrenceInfo}
         ${symptoms ? `Patient symptoms: "${symptoms}"` : ""}
+        ${followUpContext}
         
         Provide:
         1. Analysis: Describe what you see and potential conditions.

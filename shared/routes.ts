@@ -63,8 +63,15 @@ export const api = {
     method: 'POST' as const,
     path: '/api/analyze-vision',
     input: z.object({
-      image: z.string().min(1, "Image is required"), // Base64
+      image: z.string().min(1, "Image is required"),
       symptoms: z.string().optional(),
+      age: z.string().optional(),
+      hadBefore: z.string().optional(),
+      howManyTimes: z.string().optional(),
+      followUpAnswers: z.array(z.object({
+        question: z.string(),
+        answers: z.array(z.string()),
+      })).optional(),
     }),
     responses: {
       200: z.object({
