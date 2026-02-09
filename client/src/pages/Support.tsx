@@ -27,10 +27,12 @@ export default function Support() {
             <p className="text-sm text-muted-foreground mb-8 min-h-[3rem]">
               Our educational partner fostering innovation and excellence.
             </p>
-            <Button className="w-full bg-[#1877F2] hover:bg-[#1877F2]/90 text-white gap-2 h-11">
-              <SiFacebook className="w-5 h-5" />
-              Follow on Facebook
-            </Button>
+            <a href="https://www.instagram.com/ittihadschools_aqaba/" target="_blank" rel="noopener noreferrer" className="w-full">
+              <Button className="w-full bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#FCB045] hover:opacity-90 text-white gap-2 h-11">
+                <SiInstagram className="w-5 h-5" />
+                Follow on Instagram
+              </Button>
+            </a>
           </CardContent>
         </Card>
 
