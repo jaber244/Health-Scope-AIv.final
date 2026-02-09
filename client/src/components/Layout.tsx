@@ -131,10 +131,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </div>
                 <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Sponsor</span>
               </div>
-              <Button size="sm" className="gap-2 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20" variant="outline">
-                <Heart className="w-4 h-4 fill-current" />
-                Support Us
-              </Button>
+              <Link href="/support">
+                <Button size="sm" className="gap-2 bg-primary/10 text-primary hover:bg-primary/20 border-primary/20" variant="outline">
+                  <Heart className="w-4 h-4 fill-current" />
+                  Support Us
+                </Button>
+              </Link>
             </div>
           </div>
           

@@ -10,6 +10,7 @@ import VisionAI from "@/pages/VisionAI";
 import Result from "@/pages/Result";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
+import Support from "@/pages/Support";
 import NotFound from "@/pages/not-found";
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/result/:id" component={Result} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/terms" component={TermsOfService} />
+      <Route path="/support" component={Support} />
       <Route component={NotFound} />
     </Switch>
   );
